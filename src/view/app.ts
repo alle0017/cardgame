@@ -31,18 +31,16 @@ export function App() {
       }, '/'))
 
       Stylesheet();
-      const root = div({ class: 'content' });
 
       document.body.append(
-            div({ class: 'top-bar icon-btn-bar' },
+            div({ class: 'header icon-btn-bar' },
                   button({ class: 'icon-btn', style: 'align-self: start;', click: () => Provider.of(Router).goto('/') }, 
                         icon({}, 
                               Icons.Back
                         )
                   )
-            ),
-            root
+            )
       )
 
-      Provider.of(Router).mount(root);
+      Provider.of(Router).mount();
 }

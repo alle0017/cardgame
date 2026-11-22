@@ -64,8 +64,8 @@ export function ComponentBuilder() {
                   return;
             }
       })
-      return div({ style: `width: 99vw; ${row()}` },
-            div({ class: 'card xy-scroll', style: 'justify-content: start; align-items: start; padding: 30px; margin-left: 20px; background-color: var(--bg); width: 30%; height: 80vh; min-width: max-content;' },
+      return div({ class: `body row` },
+            div({ class: 'xy-scroll left-panel', style: 'padding: 20px;' },
                   div({ style: row() },
                         react([options], () =>
                               select({ change: load, style: `width: 160px;` },
@@ -88,12 +88,12 @@ export function ComponentBuilder() {
                         )
                   )
             ),
-            div({ style: `width: 100%; height: 100%; display: flex; justify-content: center;`, class: 'xy-scroll'}, 
+            div({ class: 'xy-scroll content center row' }, 
                   react([root], () => 
                         Preview(root.value)
                   )
             ),
-            div({  class: 'card xy-scroll', style: 'background-color: var(--bg); justify-content: start; align-items: start; padding: 30px; width: 20%; height: 80vh;' },
+            div({  class: 'right-panel xy-scroll', style: 'padding: 20px;' },
                   react([focus], () => 
                         ComponentAttributes({ save: () => root.dispatch() },
                               focus.value

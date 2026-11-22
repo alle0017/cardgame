@@ -1,19 +1,18 @@
 import { CloudKeyInput } from "../component/cloud_key/cloud_key_input.js";
 import { icon, Icons } from "../component/icons.js";
-import { column, row, } from "../component/theme.js";
 import { ThemePicker } from "../component/theme/theme_picker.js";
 import { Component, } from "../lib/index.js";
 import { importSettings, downloadSettings } from "./settings.service.js";
-const { div, hr, h4, button, details, summary } = Component;
+const { div, h4, button, details, summary } = Component;
 
 export function SettingsPage() {
-      return div({ style: `width: 600px; height: 80vh; padding: 30px; ${column()}`, class: 'scroll' },
+      return div({ style: `padding: 50px 20%;`, class: 'scroll body col' },
             h4({}, 'Share'),
-            details({ style: ` padding: 10px; width: 100%;` },
+            details({ style: `padding: 10px; width: 100%;` },
                   summary({ style: `margin-bottom: 30px;` },
                         'Share your game settings with other players'
                   ),
-                  div({ style: row() },
+                  div({ class: 'row', style: 'gap: 10px;' },
                         button({ class: 'icon-btn', click: downloadSettings }, 
                               icon({},
                                     Icons.Share
@@ -28,7 +27,6 @@ export function SettingsPage() {
             ),
             h4({}, 'Theme'),
             ThemePicker(),
-            hr({}),
             h4({ }, 'Cloud settings'),
             CloudKeyInput(),
       )

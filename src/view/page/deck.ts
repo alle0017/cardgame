@@ -7,8 +7,8 @@ import { Provider } from "../lib/provider.js";
 import { Reactive } from '../../model/lib/reactive.js';
 import { DeckModel } from "../../service/store.js";
 import { DeckSelector } from "../component/deck_selector/deck_selector.js";
-import { CardState } from "../component/card.js";
 import { icon, Icons } from "../component/icons.js";
+import { CardPreview } from "../component/card_preview/card_preview.js";
 
 const { div, input, button, } = Component;
 
@@ -56,7 +56,8 @@ export function DeckPage() {
             await Provider.of(DeckService).deleteCard({ ...card, _auto: crypto.randomUUID() });
             Provider.of(DeckService).getAllCards().then(stored => cards.value = stored).catch(Exception);
       }
-      return div({ style: `width: 100%; height: 80vh; padding: 20px; justify-content: center; ${row('20px')}` },
+      return div({ class: 'body col' },
+            
             div({ style: `padding: 20px; ${column('20px')}` },
                   div({ style: `align-items: center; ${row('10px')}` },
                         Input,
@@ -68,19 +69,22 @@ export function DeckPage() {
                               icon({}, Icons.Sort)
                         )
                   ),
-                  div({ style: `${row('10px')}` },
-                        div({ style: `width: ${Provider.of(CardState).width * 8}px; height: 70vh; overflow-y: scroll;`},
-                              react([deck], () => 
-                                    Table({ cards: deck.value, click: remove }),
-                              ),
+            ),
+            div({ class: 'row content gap' },
+                  div({ class: 'left-panel', style: 'padding: 20px;' }, 
+                        CardPreview({}),    
+                  ),
+                  div({ class: 'scroll content', style: 'height: 80vh; border-top: var(--border); shadow: var(--shadow);' },
+                        react([deck], () => 
+                              Table({ cards: deck.value, click: remove }),
                         ),
+                  ),
+                  div({ class: 'right-panel', style: 'padding: 20px;' },
+                        react([cards], () => 
+                              CardSearch({ cards: cards.value, click: add, deleted }),
+                        )
                   )
             ),
-            div({ style: 'width: 300px; height: 100%;' },
-                  react([cards], () => 
-                        CardSearch({ cards: cards.value, click: add, deleted }),
-                  )
-            )
       )
       
 }

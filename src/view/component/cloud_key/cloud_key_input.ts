@@ -4,7 +4,7 @@ import { Component, bind, } from "../../lib/index.js";
 import { Exception, row } from "../theme.js";
 import { FirebaseGuide } from "./firebase_guide.js";
 
-const { summary, details, p, input, button, hr, div } = Component;
+const { summary, details, p, input, button, div } = Component;
 
 export function CloudKeyInput() {
       const key = bind();
@@ -29,9 +29,6 @@ export function CloudKeyInput() {
                         input({ ...key.binding, placeholder: 'Insert here the Firebase key' }),
                         button({ click }, 'Submit'),
                   ),
-
-                  hr({ style: "width: 80%; margin-top: 30px; margin-bottom: 30px;" }),
-
                   FirebaseGuide()
             )
       );

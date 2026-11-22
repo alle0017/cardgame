@@ -43,11 +43,11 @@ function StackOptions(id: string): Options {
       }
 } 
 export function Game({ model }: { model: model.Game }) {
-      return div({ style: `width: 90vw; align-items: center; ${row('10%')}` },
-            div({  class: 'box', style: 'padding: 50px; height: 60vh; gap: 50px; display: flex; flex-direction: column;'  },
+      return div({ class: 'body row' },
+            div({  class: 'left-panel', style: 'padding: 20px;' },
                   CardPreview({}),
             ),
-            div({ style: `align-items: center; ${column()}` },
+            div({ class: 'content center col gap' },
                   RemotePlayer({ model: model.remote }),
                   div({ style: column() },
                         ...model.shared.entries().map(([id, model]) => 

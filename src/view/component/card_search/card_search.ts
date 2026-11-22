@@ -21,7 +21,7 @@ export function CardSearch({ cards, click, deleted }: { cards: Card[], click?: (
 
             signal.value = cards.filter(card => card.name.includes(text));
       }
-      return div({ style: `align-items: center; width: 100%; min-width: 100%;`, class: 'card' },
+      return div({ style: `align-items: center; width: 100%; min-width: 100%;` },
             input({ placeholder: 'type a card name...', input: search  }),
             react([signal], () => 
                   div({ class: 'scroll', style: ` height: 300px; padding-bottom: 300px; width: ${Provider.of(view.CardState).width + 20}px;` },

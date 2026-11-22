@@ -10,7 +10,7 @@ import { Router } from "../lib/router.js";
 import type { GamePageParams } from "./game.js";
 import { fileAsDataUrl } from "../component/card_builder/clipboard.service.js";
 
-const { div, input, button, hr } = Component;
+const { div, input, button, } = Component;
 
 export type ImportedImage = {
     img: string;
@@ -97,42 +97,43 @@ export function HomePage() {
                   Exception(e)
             }
       }
-      return div({ class: 'card', style: 'height: 500px;' },
-            ...(FirebaseComponent.hasKey() ? [
-                  input({ ...nickname.binding, placeholder: 'insert here your nickname' }), 
-                  input({ ...opponent.binding, placeholder: 'insert here the opponent nickname'  }), 
-                  input({ ...game.binding, placeholder: 'insert here the game password' }), 
-            ]: [
-                  button({ click: () => Provider.of(Router).goto('/settings') },
-                        'Cloud settings are missing, set it here'
-                  )
-            ]),
-            ...board.decks.map(k => 
-                  DeckSelector({ placeholder: `select the ${k} deck`, deckSelected: model => decks.set(k, model) }),
-            ),
-            
-            hr({ style: "width: 80%;" }),
-            FirebaseComponent.hasKey() ? 
-                  button({ click: play }, 
-                        'Play'
-                  ): '',
-            button({ click: playSolo }, 
-                  'Play solo'
-            ),
-            button({ click: () => Provider.of(Router).goto('/deck') }, 
-                  'Build deck'
-            ),
-            button({ click: () => Provider.of(Router).goto('/card_builder') }, 
-                  'Build card'
-            ),       
-            button({ click: () => Provider.of(Router).goto('/board_builder') }, 
-                  'Build board'
-            ),  
-            button({ click: importNewCards }, 
-                  'Import cards'
-            ),      
-            button({ click: () => Provider.of(Router).goto('/settings') }, 
-                  'Settings'
-            ),
+      return div({ class: 'body col gap center' },
+            div({ class: 'card' },
+                  ...(FirebaseComponent.hasKey() ? [
+                        input({ ...nickname.binding, placeholder: 'insert here your nickname' }), 
+                        input({ ...opponent.binding, placeholder: 'insert here the opponent nickname'  }), 
+                        input({ ...game.binding, placeholder: 'insert here the game password' }), 
+                  ]: [
+                        button({ click: () => Provider.of(Router).goto('/settings') },
+                              'Cloud settings are missing, set it here'
+                        )
+                  ]),
+                  ...board.decks.map(k => 
+                        DeckSelector({ placeholder: `select the ${k} deck`, deckSelected: model => decks.set(k, model) }),
+                  ),
+                  
+                  FirebaseComponent.hasKey() ? 
+                        button({ click: play }, 
+                              'Play'
+                        ): '',
+                  button({ click: playSolo }, 
+                        'Play solo'
+                  ),
+                  button({ click: () => Provider.of(Router).goto('/deck') }, 
+                        'Build deck'
+                  ),
+                  button({ click: () => Provider.of(Router).goto('/card_builder') }, 
+                        'Build card'
+                  ),       
+                  button({ click: () => Provider.of(Router).goto('/board_builder') }, 
+                        'Build board'
+                  ),  
+                  button({ click: importNewCards }, 
+                        'Import cards'
+                  ),      
+                  button({ click: () => Provider.of(Router).goto('/settings') }, 
+                        'Settings'
+                  ),
+            )
       )
 }

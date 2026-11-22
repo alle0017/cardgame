@@ -6,7 +6,7 @@ const { div, img } = Component
 
 export function CardPreview({}) {
       const state = Provider.of(CardState);
-      const FACTOR = 3;
+      const FACTOR = 4;
       return div({ style: `min-width: ${state.width * FACTOR}px; min-height: ${state.height * FACTOR}px;`},
             react([state.selected], () =>
                   Card({ src: state.selected.value, width: `${state.width * FACTOR}px`, height: `${state.height * FACTOR}px` })
