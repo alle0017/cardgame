@@ -1,18 +1,28 @@
 import { Reactive } from '../../model/lib/reactive.js';
 
 type Listener = (this: HTMLElement, ev: Event) => any;
+export type Child = HTMLElement | string;
 type HTMLProp<T extends {}> = Partial<{
       [K in keyof T]: K extends keyof HTMLElementEventMap ? Listener : string | boolean
 }>
 export const element = (() => {
       const cache = new Map();
-      return <T extends {}>(name: string, prop: HTMLProp<T>, children: HTMLElement[]) => {
 
+      return <T extends {}>(name: string, prop: HTMLProp<T>, children: Child[]) => {
             let el: HTMLElement;
+            
             if (cache.has(name)) {
                   el = cache.get(name).cloneNode();
+                  if ('value' in el) {
+                        el.value = '';
+                  }
                   for (const key of el.attributes) {
-                        el.setAttribute(key.name, "");
+                        if (key.name in el) {
+                              //@ts-ignore
+                              el[key] = undefined;
+                        } else {
+                              el.setAttribute(key.name, "");
+                        }
                   }
             } else {
                   el = document.createElement(name);
@@ -21,7 +31,6 @@ export const element = (() => {
             if (children) {
                   el.append(...children);
             }
-
             for (const [key, value] of Object.entries(prop)) {
                   if (typeof value === "function") {
                         el.addEventListener(key as keyof HTMLElementEventMap, value as EventListenerOrEventListenerObject);
@@ -29,11 +38,9 @@ export const element = (() => {
                         el.classList.add(...(value as string).split(" "));
                   } else if (key in el) {
                         //@ts-ignore
-                        el[key] = value;
-                  } else if (typeof value == 'boolean') {
-                        if (value) {
-                              el.setAttribute(key, "");
-                        }
+                        el[key] = (value as string);
+                  } else if (typeof value == 'boolean' && value) {
+                        el.setAttribute(key, "");
                   } else {
                         el.setAttribute(key, (value as string));
                   }
